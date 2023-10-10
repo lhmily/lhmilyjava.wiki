@@ -21,7 +21,7 @@
 
 我们可以很形象地理解光的反射，但单单java反射这个词汇就很难顾名思义。因此，需要从其英文reflection来理解。reflection在英文处理指光的反射外，还有“深入思考，反省”之意。例如，思考和反省“我来自于哪里”。
 
-对应到java反射，运行时获取上面提到的Class对象的信息，并按需取使用。相比反射，用c++里面的run-time type identification RTTI “运行时类型识别”会更好地顾名思义。
+对应到java反射，运行时获取上面提到的Class对象的信息，并按需使用。相比反射，用c++里面的run-time type identification RTTI “运行时类型识别”会更好地顾名思义。
 
 
 # 重新理解动态代理和反射的关系

@@ -36,10 +36,10 @@ JDK动态代理为什么不能直接代理类，而非要要求目标类实现�
 
 # JDK动态代理的实现
 
-动态代理有两个重点，一个是运行时动态生成的代理类要和目标类拥有同样的函数，二是能够回调客户的回调函数。JDK是这么实现的：
+动态代理有两个重点，一个是运行时动态生成的代理类要和目标类拥有同样的函数，二是能够回调客户的回调函数，因为是代理，意思就是你总得有一个地方可以添加自己的逻辑，这就需要回调函数了。JDK是这么实现的：
 1. 拥有相同的函数：代理类和目标类implements interface
 	1. Q：为什么不是extends？
-2. 回调函数：创建代理类时需要传递一个InvocationHandler，【NOTE】Invocation中文意思是调用，InvocationHandler就顾名思义了。
+2. 回调函数：创建代理类时需要传递一个InvocationHandler，【NOTE】Invocation中文意思是调用，InvocationHandler就顾名思义了。JDK定义InvocationHandler时，做得比较通用化，全部都会触发invoke()的回调
 
 至于为什么不是extends，网上主要有三种说辞
 1. 设计者的设计思路：面向接口编程，更加具有扩展性。可以直接代理多个类

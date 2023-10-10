@@ -77,14 +77,15 @@ public class MyProxy {
         InvocationHandler callback = (proxy, method, args1) -> {
             System.out.println("before");
             Object ret = null;
+
             if (Arrays.stream(TargetInterface.class.getMethods()).anyMatch(x -> x.getName().equals(method.getName()))) {
                 // TargetInterface
                 TargetImp targetImp = new TargetImp();
-                ret = targetImp.process();
+                ret = method.invoke(targetImp, args1);
             } else if (Arrays.stream(TargetInterface2.class.getMethods()).anyMatch(x -> x.getName().equals(method.getName()))) {
                 // TargetInterface2
                 TargetImp2 targetImp2 = new TargetImp2();
-                ret = targetImp2.process2();
+                ret = method.invoke(targetImp2, args1);
             }
             System.out.println("after");
             return ret;
